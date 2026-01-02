@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>MCP Web Assistant</title>
+  <style>
+    body { font-family: Arial; background:#f4f4f4; padding:20px }
+    textarea { width:100%; height:80px }
+    button { padding:10px 20px; margin-top:10px }
+    pre { background:#fff; padding:10px }
+  </style>
+</head>
+<body>
+
+<h2>MCP Web Assistant</h2>
+
+<textarea id="input" placeholder="Ask something..."></textarea>
+<br>
+<button onclick="send()">Send</button>
+
+<pre id="output"></pre>
+
+<script>
+async function send() {
+  const text = document.getElementById("input").value;
+  document.getElementById("output").textContent = "Processing...";
+
+  const res = await fetch("https://web-production-c6be3.up.railway.app/run", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ query: text })
+  });
+
+  const data = await res.json();
+  document.getElementById("output").textContent =
+    JSON.stringify(data, null, 2);
+}
+</script>
+
+</body>
+</html>
